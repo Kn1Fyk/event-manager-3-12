@@ -2,14 +2,16 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Item;
+
 class HomeController extends Controller
 {
     public function index()
     {
-        return view('home', ['items' => [
-            ['id' => 1, 'title' => 'Конференція', 'description' => 'Тимчасовий запис для перевірки шаблону.'],
-            ['id' => 2, 'title' => 'Тренінг', 'description' => 'Тимчасовий запис для перевірки шаблону.'],
-            ['id' => 3, 'title' => 'Змагання', 'description' => 'Тимчасовий запис для перевірки шаблону.'],
-        ]]);
+        $items = Item::with('category')->withCount('activeApplications')
+            ->where('status', 'published')->where('starts_at', '>', now())
+            ->orderBy('starts_at')->limit(3)->get();
+
+        return view('home', compact('items'));
     }
 }

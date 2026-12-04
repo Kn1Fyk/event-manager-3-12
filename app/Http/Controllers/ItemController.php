@@ -2,27 +2,23 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Item;
+
 class ItemController extends Controller
 {
-    private function items(): array
-    {
-        return [
-            ['id' => 1, 'title' => 'Конференція', 'description' => 'Тимчасовий опис конференції.'],
-            ['id' => 2, 'title' => 'Тренінг', 'description' => 'Тимчасовий опис тренінгу.'],
-            ['id' => 3, 'title' => 'Змагання', 'description' => 'Тимчасовий опис змагання.'],
-        ];
-    }
-
     public function index()
     {
-        return view('items.index', ['items' => $this->items()]);
+        $items = Item::with('category')->withCount('activeApplications')
+            ->where('status', 'published')->orderBy('starts_at')->paginate(9);
+
+        return view('items.index', compact('items'));
     }
 
-    public function show($item)
+    public function show(Item $item)
     {
-        $found = collect($this->items())->firstWhere('id', (int) $item);
-        abort_if($found === null, 404);
+        abort_unless($item->status === 'published', 404);
+        $item->load('category')->loadCount('activeApplications');
 
-        return view('items.show', ['item' => $found]);
+        return view('items.show', compact('item'));
     }
 }

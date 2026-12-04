@@ -5,15 +5,22 @@
 @section('content')
     <section class="mb-6 rounded-lg bg-white p-6 shadow">
         <h1 class="text-3xl font-bold">EventManager</h1>
-        <p class="mt-2 text-slate-600">Тимчасова головна сторінка (етап 3): дані передаються масивом із контролера.</p>
+        <p class="mt-2 max-w-3xl text-slate-600">
+            Система публікації навчальних заходів і реєстрації учасників. Адміністратор створює та публікує
+            конференції, тренінги й змагання, а зареєстровані користувачі подають заявки на участь
+            з урахуванням кількості вільних місць.
+        </p>
+        <a href="{{ route('items.index') }}" class="mt-4 inline-block rounded bg-blue-700 px-4 py-2 text-white hover:bg-blue-800">
+            Перейти до каталогу
+        </a>
     </section>
+
+    <h2 class="mb-3 text-2xl font-bold">Найближчі заходи</h2>
     <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-        @foreach($items as $item)
-            <article class="rounded bg-white p-4 shadow">
-                <h2 class="text-xl font-bold">{{ $item['title'] }}</h2>
-                <p class="text-slate-600">{{ $item['description'] }}</p>
-                <a class="text-blue-700" href="{{ route('items.show', $item['id']) }}">Детальніше</a>
-            </article>
-        @endforeach
+        @forelse($items as $item)
+            @include('items.card', ['item' => $item])
+        @empty
+            <p>Найближчих заходів поки немає.</p>
+        @endforelse
     </div>
 @endsection

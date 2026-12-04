@@ -46,4 +46,10 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function items() { return $this->hasMany(Item::class, 'created_by'); }
+
+    public function applications() { return $this->hasMany(Application::class); }
+
+    public function isAdmin(): bool { return $this->role === 'admin'; }
 }

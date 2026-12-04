@@ -18,7 +18,7 @@
             </thead>
             <tbody>
             @foreach($items as $item)
-                <tr class="border-t">
+                <tr class="border-t border-slate-200">
                     <td class="p-2 font-medium">{{ $item->title }}</td>
                     <td class="p-2">{{ $item->category->name }}</td>
                     <td class="p-2">{{ $item->status }}</td>

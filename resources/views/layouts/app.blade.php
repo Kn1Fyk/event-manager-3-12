@@ -14,7 +14,19 @@
                 data-menu-toggle="main-nav" aria-controls="main-nav" aria-expanded="false">Меню</button>
         <nav id="main-nav" class="hidden w-full flex-col gap-3 md:flex md:w-auto md:flex-row md:items-center md:gap-5">
             <a href="{{ route('items.index') }}" class="hover:text-sky-300">Каталог</a>
-            @yield('nav')
+            @guest
+                <a href="{{ route('login') }}" class="hover:text-sky-300">Вхід</a>
+                <a href="{{ route('register') }}" class="hover:text-sky-300">Реєстрація</a>
+            @else
+                @if(Route::has('profile'))
+                    <a href="{{ route('profile') }}" class="hover:text-sky-300">Кабінет</a>
+                @endif
+                @can('admin') <a href="{{ route('admin.index') }}" class="hover:text-sky-300">Адмінка</a> @endcan
+                <span class="text-sm text-slate-400">{{ auth()->user()->name }}</span>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf <button class="rounded border border-slate-600 px-3 py-1 hover:bg-slate-800">Вийти</button>
+                </form>
+            @endguest
         </nav>
     </div>
 </header>

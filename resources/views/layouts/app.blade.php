@@ -18,9 +18,7 @@
                 <a href="{{ route('login') }}" class="hover:text-sky-300">Вхід</a>
                 <a href="{{ route('register') }}" class="hover:text-sky-300">Реєстрація</a>
             @else
-                @if(Route::has('profile'))
-                    <a href="{{ route('profile') }}" class="hover:text-sky-300">Кабінет</a>
-                @endif
+                <a href="{{ route('profile') }}" class="hover:text-sky-300">Кабінет</a>
                 @can('admin') <a href="{{ route('admin.index') }}" class="hover:text-sky-300">Адмінка</a> @endcan
                 <span class="text-sm text-slate-400">{{ auth()->user()->name }}</span>
                 <form method="POST" action="{{ route('logout') }}">

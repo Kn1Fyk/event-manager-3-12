@@ -5,6 +5,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ApplicationController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Admin\ItemController as AdminItemController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -26,6 +27,9 @@ Route::middleware('auth')->group(function () {
     Route::delete('/items/{item}/application', [ApplicationController::class, 'destroy'])
         ->name('applications.destroy');
 });
+
+Route::get('/profile', [ProfileController::class, 'index'])
+    ->middleware('auth')->name('profile');
 
 Route::prefix('admin')->name('admin.')
     ->middleware(['auth', 'can:admin'])->group(function () {

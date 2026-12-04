@@ -38,7 +38,7 @@
 </select></label>
 @error('status') <p class="text-sm text-red-600">{{ $message }}</p> @enderror
 
-<label class="block">Зображення <input type="file" name="image" class="mt-1 block"
+<label class="block">Зображення <input type="file" name="image" class="mt-1 block w-full max-w-full text-sm file:mr-3 file:rounded file:border-0 file:bg-slate-200 file:px-3 file:py-2"
     accept="image/jpeg,image/png,image/webp"></label>
 @error('image') <p class="text-sm text-red-600">{{ $message }}</p> @enderror
 @if($item->image_path)

@@ -9,3 +9,9 @@ document.addEventListener('click', (event) => {
     menu.classList.toggle('flex', open);
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
 });
+
+// Підтвердження для форм з атрибутом data-confirm (видалення / архівування)
+document.addEventListener('submit', (event) => {
+    const message = event.target.dataset.confirm;
+    if (message && !window.confirm(message)) event.preventDefault();
+});

@@ -18,7 +18,9 @@ class ItemController extends Controller
     {
         abort_unless($item->status === 'published', 404);
         $item->load('category')->loadCount('activeApplications');
+        $ownActive = auth()->check() && $item->activeApplications()
+            ->where('user_id', auth()->id())->exists();
 
-        return view('items.show', compact('item'));
+        return view('items.show', compact('item', 'ownActive'));
     }
 }

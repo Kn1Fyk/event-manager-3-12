@@ -17,6 +17,26 @@
                 <dt class="text-slate-500">Активних заявок</dt><dd>{{ $item->active_applications_count }}</dd>
                 <dt class="text-slate-500">Вільних місць</dt><dd class="font-semibold">{{ $item->available_places }}</dd>
             </dl>
+            <div class="mt-4">
+                @guest
+                    <a class="inline-block rounded bg-blue-700 px-4 py-2 text-white" href="{{ route('login') }}">Увійти, щоб подати заявку</a>
+                @else
+                    @if($ownActive)
+                        <p class="mb-2 text-green-800">Ваша заявка активна.</p>
+                        <form method="POST" action="{{ route('applications.destroy', $item) }}">
+                            @csrf @method('DELETE')
+                            <button class="rounded bg-red-700 px-4 py-2 text-white hover:bg-red-800">Скасувати заявку</button>
+                        </form>
+                    @elseif($item->starts_at->isFuture() && $item->available_places > 0)
+                        <form method="POST" action="{{ route('applications.store', $item) }}">
+                            @csrf
+                            <button class="rounded bg-blue-700 px-4 py-2 text-white hover:bg-blue-800">Подати заявку</button>
+                        </form>
+                    @else
+                        <p class="rounded bg-amber-50 p-3 text-amber-900">Подання заявок закрито або немає вільних місць.</p>
+                    @endif
+                @endguest
+            </div>
             <a class="mt-4 inline-block text-blue-700" href="{{ route('items.index') }}">← До каталогу</a>
         </div>
     </article>

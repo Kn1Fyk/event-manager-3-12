@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\Admin\ItemController as AdminItemController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -18,6 +19,13 @@ Route::middleware('guest')->group(function () {
 });
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')->name('logout');
+
+Route::middleware('auth')->group(function () {
+    Route::post('/items/{item}/application', [ApplicationController::class, 'store'])
+        ->name('applications.store');
+    Route::delete('/items/{item}/application', [ApplicationController::class, 'destroy'])
+        ->name('applications.destroy');
+});
 
 Route::prefix('admin')->name('admin.')
     ->middleware(['auth', 'can:admin'])->group(function () {

@@ -7,6 +7,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Admin\ItemController as AdminItemController;
+use App\Http\Controllers\Admin\StatisticsController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/items', [ItemController::class, 'index'])->name('items.index');
@@ -35,4 +36,8 @@ Route::prefix('admin')->name('admin.')
     ->middleware(['auth', 'can:admin'])->group(function () {
         Route::view('/', 'admin.index')->name('index');
         Route::resource('items', AdminItemController::class)->except('show');
+        Route::get('/statistics', [StatisticsController::class, 'index'])
+            ->name('statistics');
+        Route::get('/items/{item}/applications', [StatisticsController::class, 'itemApplications'])
+            ->name('items.applications');
     });

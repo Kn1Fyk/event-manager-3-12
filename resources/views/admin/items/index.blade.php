@@ -29,9 +29,7 @@
                     <td class="p-2">
                         <div class="flex flex-wrap items-center gap-3">
                             <a class="text-blue-700 hover:underline" href="{{ route('admin.items.edit', $item) }}">Редагувати</a>
-                            @if(Route::has('admin.items.applications'))
-                                <a class="text-blue-700 hover:underline" href="{{ route('admin.items.applications', $item) }}">Заявки</a>
-                            @endif
+                            <a class="text-blue-700 hover:underline" href="{{ route('admin.items.applications', $item) }}">Заявки</a>
                             <form method="POST" action="{{ route('admin.items.destroy', $item) }}"
                                   data-confirm="Видалити або архівувати цей об'єкт?">
                                 @csrf @method('DELETE')

@@ -20,7 +20,7 @@
         @forelse($items as $item)
             @include('items.card', ['item' => $item])
         @empty
-            <p>Найближчих заходів поки немає.</p>
+            <p class="col-span-full">Найближчих заходів поки немає.</p>
         @endforelse
     </div>
 @endsection
